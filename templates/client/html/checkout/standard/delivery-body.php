@@ -67,7 +67,7 @@ $enc = $this->encoder();
 
 					<div class="text">
 						<?php foreach( $service->getRefItems( 'text', ['short', 'long'], 'default' ) as $textItem ) : ?>
-							<div class="<?= $enc->attr( $textItem->getType() ) ?>"><?= $this->markdown( $textItem->getContent() ) ?></div>
+							<div class="<?= $enc->attr( $textItem->getType() ) ?>"><?= $textItem->toHtml() ?></div>
 						<?php endforeach ?>
 					</div>
 

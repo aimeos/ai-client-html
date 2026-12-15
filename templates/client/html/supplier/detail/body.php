@@ -24,7 +24,7 @@ $enc = $this->encoder();
 					<h1 class="name" itemprop="name"><?= $enc->html( $this->detailSupplierItem->getName() ) ?></h1>
 
 					<?php foreach( $this->detailSupplierItem->getRefItems( 'text', 'long' ) as $textItem ) : ?>
-						<div class="long item"><?= $this->markdown( $textItem->getContent() ) ?></div>
+						<div class="long item"><?= $textItem->toHtml() ?></div>
 					<?php endforeach ?>
 
 				</div>

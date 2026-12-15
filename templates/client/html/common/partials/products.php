@@ -243,7 +243,7 @@ $detailFilter = array_flip( $this->config( 'client/html/catalog/detail/url/filte
 					<?php foreach( $productItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
 
 						<div class="text-item" itemprop="description">
-							<?= $this->markdown( $textItem->getContent() ) ?>
+							<?= $textItem->toHtml() ?>
 						</div>
 
 					<?php endforeach ?>

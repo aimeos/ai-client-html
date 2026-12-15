@@ -104,12 +104,12 @@ $enc = $this->encoder();
 	<?php endif ?>
 
 	<?php foreach( $this->homeTree->getRefItems( 'text', 'meta-description', 'default' ) as $textItem ) : ?>
-		<meta property="og:description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
-		<meta name="description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+		<meta property="og:description" content="<?= $enc->attr( $textItem->toText() ) ?>">
+		<meta name="description" content="<?= $enc->attr( $textItem->toText() ) ?>">
 	<?php endforeach ?>
 
 	<?php foreach( $this->homeTree->getRefItems( 'text', 'meta-keyword', 'default' ) as $textItem ) : ?>
-		<meta name="keywords" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+		<meta name="keywords" content="<?= $enc->attr( $textItem->toText() ) ?>">
 	<?php endforeach ?>
 
 	<?php

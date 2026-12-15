@@ -109,11 +109,11 @@ $enc = $this->encoder();
 		<title><?= $enc->html( sprintf( $this->config( 'client/html/common/title/format', '%1$s | %2$s' ), $this->detailSupplierItem->getName(), $this->get( 'contextSiteLabel', 'Aimeos' ) ) ) ?></title>
 
 		<?php foreach( $this->detailSupplierItem->getRefItems( 'text', 'meta-keyword', 'default' ) as $textItem ) : ?>
-			<meta name="keywords" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta name="keywords" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endforeach ?>
 
 		<?php foreach( $this->detailSupplierItem->getRefItems( 'text', 'meta-description', 'default' ) as $textItem ) : ?>
-			<meta name="description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta name="description" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endforeach ?>
 
 		<?php $params = ['s_name' => $this->detailSupplierItem->getName( 'url' ), 'f_supid' => $this->detailSupplierItem->getId()] ?>
@@ -129,7 +129,7 @@ $enc = $this->encoder();
 		<?php endforeach ?>
 
 		<?php foreach( $this->detailSupplierItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
-			<meta property="og:description" content="<?= $enc->attr( $this->markdown( $textItem->getContent(), true ) ) ?>">
+			<meta property="og:description" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endforeach ?>
 
 	<?php endif ?>

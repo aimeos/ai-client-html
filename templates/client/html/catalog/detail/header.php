@@ -70,12 +70,12 @@ $detailFilter = array_flip( $this->config( 'client/html/catalog/detail/url/filte
 		<?php endif ?>
 
 		<?php if( $textItem = $this->detailProductItem->getRefItems( 'text', 'meta-description', 'default' )->first() ) : ?>
-			<meta property="og:description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
-			<meta name="description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta property="og:description" content="<?= $enc->attr( $textItem->toText() ) ?>">
+			<meta name="description" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endif ?>
 
 		<?php if( $textItem = $this->detailProductItem->getRefItems( 'text', 'meta-keyword', 'default' )->first() ) : ?>
-			<meta name="keywords" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta name="keywords" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endif ?>
 
 		<?php if( ( $priceItem = $this->detailProductItem->getRefItems( 'price', 'default', 'default' )->first() ) !== null ) : ?>

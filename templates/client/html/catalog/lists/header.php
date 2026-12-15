@@ -40,11 +40,11 @@ $linkKey = $multi && $this->param( 'path' ) || $this->param( 'f_catid' ) ? 'clie
 		<link rel="canonical" href="<?= $enc->attr( $this->link( $linkKey, map( $this->get( 'listParams', [] ) )->except( 'f_sort' )->all(), ['absoluteUri' => true] ) ) ?>">
 
 		<?php foreach( $catItem->getRefItems( 'text', 'meta-keyword', 'default' ) as $textItem ) : ?>
-			<meta name="keywords" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta name="keywords" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endforeach ?>
 
 		<?php foreach( $catItem->getRefItems( 'text', 'meta-description', 'default' ) as $textItem ) : ?>
-			<meta name="description" content="<?= $enc->attr( strip_tags( $textItem->getContent() ) ) ?>">
+			<meta name="description" content="<?= $enc->attr( $textItem->toText() ) ?>">
 		<?php endforeach ?>
 
 	<?php elseif( $search = $this->param( 'f_search', null ) ) : /// Product search hint with user provided search string (%1$s) ?>
