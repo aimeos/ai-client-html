@@ -95,7 +95,7 @@ if( $infiniteScroll && $this->get( 'listPageNext', 0 ) > $this->get( 'listPageCu
 			<div class="catalog-list-head">
 				<?php foreach( $catItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
 					<div class="header-text">
-						<?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?>
+						<?= $this->markdown( $textItem->getContent() ) ?>
 					</div>
 				<?php endforeach ?>
 			</div>
@@ -188,7 +188,7 @@ if( $infiniteScroll && $this->get( 'listPageNext', 0 ) > $this->get( 'listPageCu
 			<div class="catalog-list-footer">
 				<?php foreach( $textItems as $textItem ) : ?>
 					<div class="footer-text">
-						<?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?>
+						<?= $this->markdown( $textItem->getContent() ) ?>
 					</div>
 				<?php endforeach ?>
 			</div>

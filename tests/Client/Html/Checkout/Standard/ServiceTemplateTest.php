@@ -18,8 +18,8 @@ class ServiceTemplateTest extends \PHPUnit\Framework\TestCase
 		$payload = '<img src=x onerror=alert(2)>';
 		$texts = array_fill_keys( ['title', 'label', 'meta-description', 'url', 'media.url', 'img-description'], $payload );
 		$texts['content'] = json_encode( ['html' => '<p>CMS only</p>', 'css' => $payload] );
-		$texts['short'] = '<strong>Short description</strong>' . $payload;
-		$texts['long'] = '<em>Long description</em>' . $payload;
+		$texts['short'] = '**Short description**' . $payload;
+		$texts['long'] = '*Long description*' . $payload;
 
 		foreach( $texts as $type => $content )
 		{
@@ -37,11 +37,11 @@ class ServiceTemplateTest extends \PHPUnit\Framework\TestCase
 			$this->assertStringContainsString( '<h2>Delivery &amp; payment</h2>', $output, $part );
 			$this->assertStringContainsString( '<strong>Short description</strong>', $output, $part );
 			$this->assertStringContainsString( '<em>Long description</em>', $output, $part );
-			$this->assertStringNotContainsString( 'onerror', $output, $part );
+			$this->assertStringNotContainsString( '<img', $output, $part );
 			$this->assertStringNotContainsString( 'CMS only', $output, $part );
 
 			foreach( ['title', 'label', 'meta-description', 'url', 'media.url', 'img-description', 'content'] as $type ) {
-				$this->assertStringNotContainsString( '<p class="' . $type . '">', $output, $part );
+				$this->assertStringNotContainsString( '<div class="' . $type . '">', $output, $part );
 			}
 		}
 	}
@@ -63,7 +63,7 @@ class ServiceTemplateTest extends \PHPUnit\Framework\TestCase
 
 			$this->assertStringContainsString( '<h2>Name &amp; label</h2>', $output, $part );
 			$this->assertStringNotContainsString( 'onerror', $output, $part );
-			$this->assertStringNotContainsString( '<p class="name">', $output, $part );
+			$this->assertStringNotContainsString( '<div class="name">', $output, $part );
 		}
 	}
 }

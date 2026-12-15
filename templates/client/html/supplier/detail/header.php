@@ -120,7 +120,7 @@ $enc = $this->encoder();
 		<link rel="canonical" href="<?= $enc->attr( $this->link( 'client/html/supplier/detail/url', $params, ['absoluteUri' => true] ) ) ?>">
 
 		<meta property="og:type" content="website">
-		<meta property="og:title" content="<?= $enc->attr( $this->detailSupplierItem->getName() ) ?>">
+		<meta property="og:title" content="<?= $enc->attr( strip_tags( $this->detailSupplierItem->getName() ) ) ?>">
 		<meta property="og:url" content="<?= $enc->attr( $this->link( 'client/html/supplier/detail/url', $params, ['absoluteUri' => true] ) ) ?>">
 
 		<?php foreach( $this->detailSupplierItem->getRefItems( 'media', 'default', 'default' ) as $mediaItem ) : ?>
@@ -129,7 +129,7 @@ $enc = $this->encoder();
 		<?php endforeach ?>
 
 		<?php foreach( $this->detailSupplierItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
-			<meta property="og:description" content="<?= $enc->attr( $textItem->getContent() ) ?>">
+			<meta property="og:description" content="<?= $enc->attr( $this->markdown( $textItem->getContent(), true ) ) ?>">
 		<?php endforeach ?>
 
 	<?php endif ?>

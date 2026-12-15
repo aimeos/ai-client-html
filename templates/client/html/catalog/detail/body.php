@@ -132,7 +132,7 @@ $propTypes = $this->get( 'detailPropertyTypes', [] );
 						<?php endif ?>
 
 						<?php foreach( $this->detailProductItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
-							<div class="short" itemprop="description"><?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?></div>
+							<div class="short" itemprop="description"><?= $this->markdown( $textItem->getContent() ) ?></div>
 						<?php endforeach ?>
 
 					</div>
@@ -381,7 +381,7 @@ $propTypes = $this->get( 'detailPropertyTypes', [] );
 									<div class="block description">
 
 										<?php foreach( $textItems as $textItem ) : ?>
-											<div class="long item"><?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?></div>
+											<div class="long item"><?= $this->markdown( $textItem->getContent() ) ?></div>
 										<?php endforeach ?>
 
 									</div>
@@ -419,11 +419,11 @@ $propTypes = $this->get( 'detailPropertyTypes', [] );
 																--><span class="attr-name"><?= $enc->html( $attrItem->getName() ) ?></span>
 
 																<?php foreach( $attrItem->getRefItems( 'text', 'short' ) as $textItem ) : ?>
-																	<div class="attr-short"><?= $enc->html( $textItem->getContent() ) ?></div>
+																	<div class="attr-short"><?= $this->markdown( $textItem->getContent() ) ?></div>
 																<?php endforeach ?>
 
 																<?php foreach( $attrItem->getRefItems( 'text', 'long' ) as $textItem ) : ?>
-																	<div class="attr-long"><?= $enc->html( $textItem->getContent() ) ?></div>
+																	<div class="attr-long"><?= $this->markdown( $textItem->getContent() ) ?></div>
 																<?php endforeach ?>
 
 															</td>
@@ -636,11 +636,11 @@ $propTypes = $this->get( 'detailPropertyTypes', [] );
 									</h3>
 
 									<?php foreach( $supplierItem->getRefItems( 'text', 'short', 'default' ) as $textItem ) : ?>
-										<p class="supplier-short"><?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?></p>
+										<div class="supplier-short"><?= $this->markdown( $textItem->getContent() ) ?></div>
 									<?php endforeach ?>
 
 									<?php foreach( $supplierItem->getRefItems( 'text', 'long', 'default' ) as $textItem ) : ?>
-										<p class="supplier-long"><?= $enc->html( $textItem->getContent(), $enc::TRUST ) ?></p>
+										<div class="supplier-long"><?= $this->markdown( $textItem->getContent() ) ?></div>
 									<?php endforeach ?>
 
 								</div>
